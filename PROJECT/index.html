@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelCare - Maintenance Reporting System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>HostelCare</h2>
+        <p class="subtitle">Maintenance Portal</p>
+
+        <nav>
+            <button onclick="showPage('dashboard')">Dashboard</button>
+            <button onclick="showPage('report')">Report a Problem</button>
+            <button onclick="showPage('reports')">All Reports</button>
+            <button onclick="showPage('tracking')">Track Progress</button>
+            <button onclick="showPage('staff')">Staff Panel</button>
+            <button onclick="showPage('about')">About</button>
+        </nav>
+
+        <p class="sidebar-footer">Hostel Maintenance System</p>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <h2>Hostel Maintenance Reporting System</h2>
+            <span>Student Portal</span>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page active">
+            <h1>Dashboard</h1>
+            <p>Welcome to HostelCare. Manage and monitor hostel maintenance issues.</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Reports</h3>
+                    <p id="total">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Pending</h3>
+                    <p id="pending">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>In Progress</h3>
+                    <p id="progress">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Resolved</h3>
+                    <p id="resolved">0</p>
+                </div>
+            </div>
+
+            <h2>Recent Maintenance Reports</h2>
+            <div id="recentReports"></div>
+
+            <button class="main-button" onclick="showPage('report')">
+                + Report a Problem
+            </button>
+        </section>
+
+        <!-- Report Form -->
+        <section id="report" class="page">
+            <h1>Report a Problem</h1>
+            <p>Fill in the form below to report a hostel maintenance issue.</p>
+
+            <form id="reportForm">
+
+                <label>Student Name</label>
+                <input type="text" id="studentName" required>
+
+                <label>Hostel / Block</label>
+                <input type="text" id="hostel" required>
+
+                <label>Room Number</label>
+                <input type="text" id="room" required>
+
+                <label>Problem Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option>Plumbing</option>
+                    <option>Electrical</option>
+                    <option>Blocked Drainage</option>
+                    <option>Damaged Doors</option>
+                    <option>Furniture</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Problem Title</label>
+                <input type="text" id="title" required>
+
+                <label>Description</label>
+                <textarea id="description" rows="5" required></textarea>
+
+                <label>Attach Photo (Optional)</label>
+                <input type="file" id="photo" accept="image/*">
+
+                <button type="submit" class="main-button">
+                    Submit Report
+                </button>
+
+            </form>
+        </section>
+
+        <!-- All Reports -->
+        <section id="reports" class="page">
+            <h1>All Maintenance Reports</h1>
+
+            <input type="text" id="search" placeholder="Search reports...">
+
+            <div id="reportList"></div>
+        </section>
+
+        <!-- Track Progress -->
+        <section id="tracking" class="page">
+            <h1>Track Report Progress</h1>
+
+            <p>Enter your report ID to check its status.</p>
+
+            <input type="text" id="trackId" placeholder="Enter Report ID">
+
+            <button class="main-button" onclick="trackReport()">
+                Track Report
+            </button>
+
+            <div id="trackResult"></div>
+        </section>
+
+        <!-- Staff Panel -->
+        <section id="staff" class="page">
+            <h1>Maintenance Staff Panel</h1>
+
+            <p>View submitted reports and update their status.</p>
+
+            <div id="staffList"></div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="page">
+            <h1>About HostelCare</h1>
+
+            <p>
+                HostelCare is a Hostel Maintenance Reporting System
+                designed to help students report problems within
+                their hostels.
+            </p>
+
+            <h2>Project Objectives</h2>
+
+            <ul>
+                <li>Make reporting maintenance problems easier.</li>
+                <li>Allow students to attach photographs.</li>
+                <li>Enable students to track repair progress.</li>
+                <li>Help maintenance staff manage complaints.</li>
+                <li>Improve hostel maintenance services.</li>
+            </ul>
+
+            <h2>Technologies Used</h2>
+            <p>HTML, CSS and JavaScript.</p>
+        </section>
+
+        <footer>
+            <p>HostelCare © 2026 | Hostel Maintenance Reporting System</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
